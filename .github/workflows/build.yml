@@ -11,12 +11,10 @@ jobs:
         with: { gradle-version: 8.7 }
       - name: Build
         run: |
-          Z=$(ls -t *.zip 2>/dev/null | head -1)
-          if [ -n "$Z" ]; then
-            mkdir -p /tmp/proj && unzip -q "$Z" -d /tmp/proj
-            ROOT=/tmp/proj
-          else
-            ROOT=.
-          fi
-          S=$(find "$ROOT" -name settings.gradle.kts -not -path '*/.git/*' | head -1)
-          if [ -z "$S" ]; then echo
+          Z=$(ls -t *.zip | head -1)
+          mkdir -p /tmp/proj
+          unzip -q "$Z" -d /tmp/proj
+          S=$(find /tmp/proj -name settings.gradle.kts | head -1)
+          cd "$(dirname "$S")"
+          gradle assembleDebug
+          mkdir -p
