@@ -17,4 +17,7 @@ jobs:
           S=$(find /tmp/proj -name settings.gradle.kts | head -1)
           cd "$(dirname "$S")"
           gradle assembleDebug
-          mkdir -p
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LEXXY-STORE-ID-debug
+          path: /tmp/proj/**/build/outputs/apk/debug/*.apk
